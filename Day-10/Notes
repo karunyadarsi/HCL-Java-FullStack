@@ -1,0 +1,75 @@
+Primary Key and Foreign Key
+
+Primary Key (PK)
+-Uniquely identifies each row in a table.
+-Must be unique and cannot be NULL.
+Example: customers.customer_id
+Foreign Key (FK)
+-References a candidate key (usually a primary key) in another table.
+-Helps maintain referential integrity.
+Example: orders.customer_id references customers.customer_id
+Question
+What should happen if an order refers to a customer_id that does not exist?
+================================================================================
+One-to-Many: Customer and Orders
+
+CUSTOMERS
+customer_id | name
+101 | Rahul
+102 | Priya
+ORDERS
+order_id | customer_id | total_amount
+501 | 101 | 450.00
+502 | 101 | 300.00
+503 | 102 | 600.00
+Read the relationship
+Rahul has two orders; Priya has one.
+Each order refers to one customer through customer_id.
+================================================================================
+nosql - is used for large dataset
+=====================================
+A Real Application: Food Ordering
+
+Application requirements
+Customers register and manage their details.
+Restaurants manage menus and prices.
+Customers browse menus and place orders.
+Orders contain one or more food items.
+Payments are recorded against orders.
+Think about scale
+A restaurant may receive hundreds of orders each day.
+A customer may place many orders.
+The same menu item may appear in many orders.
+Question
+Where should this information be stored so it can be searched and updated reliably?
+=================================================================================
+Why Use Multiple Tables?
+
+A single large table creates problems
+ Customer details may be repeated for every order.
+ Restaurant and menu details may be copied many times.
+ Changing one detail may require updating many rows.
+Split information by subject
+ Customers
+ Restaurants
+ Menu_Items
+ Orders
+ Order_Items
+ Payments
+Benefit
+ Each table stores one subject; relationships connect the information when needed.
+=====================================================================================
+What Is Normalization?
+
+Definition
+Normalization is the process of organizing relational data into tables to reduce unnecessary duplication
+and improve consistency.
+Problems it helps reduce
+Update anomaly: the same fact must be changed in multiple places.
+Insertion anomaly: a fact cannot be stored without an unrelated fact.
+Deletion anomaly: deleting one record accidentally removes another useful fact.
+Normal forms
+1NF - atomic values
+2NF - no partial dependency
+3NF - no transitive dependency
+============================================================================================
