@@ -4,9 +4,9 @@ public class listof {
     public static void main(String[] args) {
 
         List<String> names = List.of(
-            "Raghu",
-            "Kiran",
-            "Arun"
+            "Karunya",
+            "Likki",
+            "Lasya"
         );
 
         System.out.println(names);
