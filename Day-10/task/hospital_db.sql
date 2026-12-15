@@ -1,18 +1,12 @@
--- CREATE DATABASE
 CREATE DATABASE hospital_db;
 
--- USE DATABASE
 USE hospital_db;
 
-
--- 1. CREATE DEPARTMENT TABLE
 CREATE TABLE department (
     department_id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL
 );
 
-
--- 2. CREATE DOCTOR TABLE
 CREATE TABLE doctor (
     doctor_id INT AUTO_INCREMENT PRIMARY KEY,
     department_id INT NOT NULL,
@@ -24,8 +18,6 @@ CREATE TABLE doctor (
     REFERENCES department(department_id)
 );
 
-
--- 3. CREATE PATIENT TABLE
 CREATE TABLE patient (
     patient_id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
@@ -33,15 +25,11 @@ CREATE TABLE patient (
     phone VARCHAR(15) NOT NULL
 );
 
-
--- 4. CREATE MEDICATION TABLE
 CREATE TABLE medication (
     medication_id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL
 );
 
-
--- 5. CREATE APPOINTMENT TABLE
 CREATE TABLE appointment (
     appointment_id INT AUTO_INCREMENT PRIMARY KEY,
     patient_id INT NOT NULL,
@@ -58,8 +46,6 @@ CREATE TABLE appointment (
     REFERENCES doctor(doctor_id)
 );
 
-
--- 6. CREATE PRESCRIPTION TABLE
 CREATE TABLE prescription (
     prescription_id INT AUTO_INCREMENT PRIMARY KEY,
     patient_id INT NOT NULL,
@@ -76,12 +62,8 @@ CREATE TABLE prescription (
     REFERENCES medication(medication_id)
 );
 
-
--- DISPLAY ALL TABLES
 SHOW TABLES;
 
-
--- DISPLAY TABLE STRUCTURES
 DESC department;
 DESC doctor;
 DESC patient;
